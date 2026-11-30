@@ -1,26 +1,30 @@
-# Firestore rules for Hikma Assistant (only if /pause says "Firestore rule የለም")
+# Firestore rules for Hikma Assistant — DO NOT REPLACE the current rules
 
-If Anani reuses his own Firebase project `my-ai-eaf27`, the bot writes to these
-collections: `bot_settings`, `bot_profiles`, `bot_paused_inbox`, `bot_analytics`.
-Anu's existing rules may only allow Anu's own docs — if Hikma's `/pause` fails
-with 403 PERMISSION_DENIED, paste the rules below in the Firebase console
-(project `my-ai-eaf27` → Firestore Database → Rules → Publish). They allow
-exactly the four collections this bot uses, nothing else.
+**መጀመሪያ ይህን አንብብ: ምንም መተካት አያስፈልግም!**
 
+Anu's current rules (in project `my-ai-eaf27`, pasted 29 Nov 2026) already allow
+all four collections this bot uses — the rules are per-collection
+(`match /bot_settings/{doc}` means ANY document in that collection), so
+Hikma's docs are already covered:
+
+- `bot_settings/8930398755` (Hikma's mode) — allowed by `match /bot_settings/{doc}`
+- `bot_profiles/{chatId}` — allowed by `match /bot_profiles/{doc}`
+- `bot_paused_inbox/{chatId}` — allowed by `match /bot_paused_inbox/{doc}`
+- `bot_analytics/{date}` — allowed by `match /bot_analytics/{doc}`
+
+**Do NOT paste the snippet below as a replacement** — it would DELETE the
+`users` and `telegram_users` rules that Anu web chat sync needs, plus
+`bot_memory`, `bot_status`, `bot_introduced`, `bot_ratelimits`. Only use it
+if you open the Rules tab and one of the four collections above is missing —
+and then ADD only the missing line(s) to the existing rules, never delete
+the other lines.
+
+```javascript
+// Add ONLY if missing from the current rules:
+match /bot_settings/{doc} { allow read, write: if true; }
+match /bot_profiles/{doc} { allow read, write: if true; }
+match /bot_paused_inbox/{doc} { allow read, write: if true; }
+match /bot_analytics/{doc} { allow read, write: if true; }
 ```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /bot_settings/{doc} { allow read, write: if true; }
-    match /bot_profiles/{doc} { allow read, write: if true; }
-    match /bot_paused_inbox/{doc} { allow read, write: if true; }
-    match /bot_analytics/{doc} { allow read, write: if true; }
-  }
-}
-```
 
-Note: these rules are per-collection, not per-bot — Anu and Hikma share the
-same four collections when they share one project, but their docs are separate
-(Hikma's mode lives in `bot_settings/8930398755`, Anu's in `bot_settings/global`,
-per-person profiles are keyed by chat id), so one bot never changes the other's
-mode. A separate Firebase project for Hikma removes the sharing entirely.
+Full current rules live in `firestore-rules-fix.md` (Anu repair workspace).

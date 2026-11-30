@@ -23,9 +23,10 @@ Redeploy, and they work directly:
 - `GROQ_API_KEY` (Anani's) — 2nd AI fallback, so the bot never goes silent
   when Gemini fails.
 - `CEREBRAS_API_KEY` (optional 3rd fallback).
-- If `/pause` then fails with "Firestore rule የለም", paste
-  `firestore-rules-hikma.md` in Firebase console → project `my-ai-eaf27` →
-  Firestore Database → Rules → Publish.
+- If `/pause` then fails with "Firestore rule የለም", open the current rules
+  and ADD only the missing lines from `firestore-rules-hikma.md` — never
+  replace the whole rules (Anu's current rules already allow all four
+  collections, so most likely nothing is needed at all).
 
 ## Files for the new Vercel project
 - `api/business_bot.js` — the bot (Vercel Serverless Function, Node 20+, ESM, no npm packages)
