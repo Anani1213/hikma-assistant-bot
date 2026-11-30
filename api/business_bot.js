@@ -1044,7 +1044,7 @@ function cleanReply(raw) {
   t = t.replace(/<(think|thinking|reasoning)>[\s\S]*?<\/\1>/gi, '');
   t = t.replace(/<\/?(?:think|thinking|reasoning)>/gi, '');
   t = t.trim();
-  for (let i = 0; i < 3; i++) t = t.replace(/^\s*anu(?:\s*bot)?\s*[:：]\s*/i, '');
+  for (let i = 0; i < 3; i++) t = t.replace(/^\s*(?:anu|hiku|hikma assistant)(?:\s*bot)?\s*[:：]\s*/i, '');
   t = t.replace(/\*\*/g, '').trim();
   const quoted = /^["“]([\s\S]*)["”]$/.exec(t);
   if (quoted) t = quoted[1].trim();
