@@ -64,7 +64,7 @@ const GEMINI_MODELS_URL = 'https://generativelanguage.googleapis.com/v1beta/open
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const GROQ_MODELS_URL = 'https://api.groq.com/openai/v1/models';
 
-const PREFIX = 'hikma assistant bot: ';
+const PREFIX = 'hiku bot: ';
 const MAX_HISTORY = 20;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 const RATE_MAX = 15;
@@ -954,7 +954,7 @@ function describeNonText(m) {
 function buildSystemPrompt({ status, lang, gender, firstName, isFirst, complex, strict, profileNote: profileNoteText, draft }) {
   const owner = OWNER_NAME;
   // Draft mode: Hikma Assistant writes a reply FOR Hikma to send — first
-  // person, Hikma's voice, never "hikma assistant bot:" and never as Hikma Assistant.
+  // person, Hikma's voice, never "hiku bot:" and never as Hikma Assistant.
   if (draft) {
     const parts = [];
     parts.push(`You are drafting a short reply FOR ${owner} (a woman) to send to a customer on Telegram. Write as ${owner}, in FIRST person ("I"). Sound like a real person texting a friend — short, warm, natural, human. Never sound like a bot. Never write "As an AI", "I am an AI", "as a language model", or anything robotic.`);
@@ -1028,7 +1028,7 @@ If asked about ${owner}, mention this naturally.`);
   if (strict) {
     parts.push('PREVIOUS REPLY WAS TOO WEAK. Generate a REAL response now. Minimum 10 words. Do NOT repeat their words.');
   }
-  parts.push('OUTPUT: ONLY the reply text. The system adds the "hikma assistant bot: " prefix.');
+  parts.push('OUTPUT: ONLY the reply text. The system adds the "hiku bot: " prefix.');
   return parts.join('\n\n');
 }
 
@@ -1208,7 +1208,7 @@ DRAFT B (candidate reply):
 ${draftQ}
 """
 
-YOUR TASK: You are the final verifier. Check both drafts for factual accuracy, correct language/script and gender, warm tone, the identity rules (you are ${BOT_NAME}, never claim to be ${OWNER_NAME}, never mention AI model or company names) and that nothing repeats an earlier reply. Merge the best of both into ONE final reply (maximum 4 short sentences). Output ONLY the final reply text — no labels, no explanation, no "hikma assistant bot:" prefix.`;
+YOUR TASK: You are the final verifier. Check both drafts for factual accuracy, correct language/script and gender, warm tone, the identity rules (you are ${BOT_NAME}, never claim to be ${OWNER_NAME}, never mention AI model or company names) and that nothing repeats an earlier reply. Merge the best of both into ONE final reply (maximum 4 short sentences). Output ONLY the final reply text — no labels, no explanation, no "hiku bot:" prefix.`;
   const synthMessages = [system, ...conv.slice(0, -1), { role: 'user', content: synthPrompt }];
   const final = await tryProvider(ctx, 'gemini', synthMessages, { maxTokens: 1200, temperature: 0.4 });
   return final || draftG || draftQ;
@@ -1248,7 +1248,7 @@ async function notifyOwner(chatId, bizConnId, firstName, originalText, reply) {
     `📩 <b>Message</b> from <b>${esc(clip(firstName, 60))}</b> (DM)\n` +
     `🆔 <b>Chat:</b> <code>${esc(chatId)}</code>\n\n` +
     `💬 <b>Message:</b>\n<i>"${esc(clip(originalText, 600))}"</i>\n\n` +
-    `🤖 <b>hikma assistant bot replied:</b>\n<i>"${esc(clip(reply, 400))}"</i>\n\n` +
+    `🤖 <b>hiku bot replied:</b>\n<i>"${esc(clip(reply, 400))}"</i>\n\n` +
     `━━━━━━━━━━━━━━━━━━\n` +
     `↩️ <b>Reply to this message</b>\n` +
     `📎 Or: <code>/send ${esc(chatId)} &lt;message&gt;</code>\n\n` +
