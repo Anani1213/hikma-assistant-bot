@@ -9,7 +9,7 @@
 //                Firebase project for Hikma — do NOT reuse Anani's my-ai-eaf27, or the two
 //                bots share memory/profiles/analytics)
 // Optional env : OWNER_NAME (default "Hikma"), GEMINI_MODEL (default
-//                "gemini-3.8-flash"), CEREBRAS_API_KEY (3rd AI fallback),
+//                "gemini-2.5-flash"), CEREBRAS_API_KEY (3rd AI fallback),
 //                CEREBRAS_MODEL (default "llama-3.3-70b"), ANU_APP_URL,
 //                ANU_WEBHOOK_URL (overrides the webhook URL used by /webhook set),
 //                FIREBASE_API_KEY (appended as ?key= to Firestore REST calls),
@@ -31,7 +31,7 @@ const OWNER_NAME = (process.env.OWNER_NAME || 'Hikma').trim() || 'Hikma';
 const BOT_NAME = (process.env.BOT_NAME || 'Hikma Assistant').trim() || 'Hikma Assistant';
 const GROQ_KEY = process.env.GROQ_API_KEY || '';
 const GEMINI_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim() || 'gemini-3.8-flash';
+const GEMINI_MODEL = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
 const GROQ_MODEL = 'openai/gpt-oss-120b';
 const CEREBRAS_KEY = process.env.CEREBRAS_API_KEY || '';
 const CEREBRAS_MODEL = (process.env.CEREBRAS_MODEL || 'llama-3.3-70b').trim() || 'llama-3.3-70b';
